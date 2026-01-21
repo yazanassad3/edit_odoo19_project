@@ -1,0 +1,10 @@
+
+<odoo>
+    <data>
+        <record model="ir.actions.client" id="clicker_game">
+            <field name="name">Clicker Game</field>
+            <field name="tag">awesome_clicker.client_action</field>
+        </record>
+    </data>
+
+</odoo>

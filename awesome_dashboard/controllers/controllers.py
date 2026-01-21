@@ -14,7 +14,7 @@ class AwesomeDashboard(http.Controller):
         """
         Returns a dict of statistics about the orders:
             'average_quantity': the average number of t-shirts by order
-            'average_time': the average time (in hours) elapsed between the
+                'average_time': the average time (in hours) elapsed between the
                 moment an order is created, and the moment is it sent
             'nb_cancelled_orders': the number of cancelled orders, this month
             'nb_new_orders': the number of new orders, this month

@@ -19,7 +19,9 @@
     ],
     'assets': {
         'web.assets_backend': [
-            'awesome_gallery/static/src/**/*',
+                'awesome_gallery/static/src/js/gallery_controller.js',
+                'awesome_gallery/static/src/js/gallery_view.js',
+                'awesome_gallery/static/src/xml/gallery_controller.xml',
         ],
     },
     'license': 'AGPL-3'

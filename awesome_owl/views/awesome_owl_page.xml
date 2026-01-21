@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+        <template id="awesome_owl.page" name="OWL Playground Page">
+            <t t-call-assets="web.assets_frontend"/>
+            <t t-call-assets="awesome_owl.assets_playground"/>
+            <div id="owl_app"></div>
+        </template>
+    </data>
+</odoo>

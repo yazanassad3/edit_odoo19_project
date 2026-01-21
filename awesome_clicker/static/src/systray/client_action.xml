@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="awesome_clicker.client_action_view">
+        Clicker client action
+        <div class="ms-20 mt-20">
+            <span>Clicks: <ClickerValue/></span>
+            <button class="btn btn-primary ms-1" t-on-click="() => this.clickerService.increment(9)">
+                Increment
+            </button>
+        </div>
+
+        <Notebook>
+          <t t-set-slot="Click" title="'Clicks'" isVisible="true">
+                <h1>Bots</h1>
+        <div class="d-flex flex-row">
+         <t t-foreach="this.clickerService.bots" t-as="bot" t-key="bot">
+            <t t-set="bot_value" t-value="this.clickerService.bots[bot]"/>
+             <div class="card">
+                        <div class="card-header">
+                            <t t-esc="bot_value.purchased"/>x
+                            <t t-esc="bot"/>
+                            (
+                            <t t-esc="bot_value.increment"/>
+                            clicks/5seconds)
+                            <i class="fa fa-android"></i>
+                        </div>
+                     <div class="card-body">
+                            <button class="btn btn-primary ms-1"
+                                    t-att-disabled="this.clickerService.clicks lt bot_value.price"
+                                    t-on-click="() =>  this.clickerService.buyBot(bot)">
+                            Buy <t t-esc="bot"/>
+                                (
+                                <t t-esc="bot_value.price"/>
+                                )
+                            </button>
+                        </div>
+                    </div>
+             </t>
+
+            </div>
+
+
+            <div t-if="this.clickerService.level gte 3">
+            <h1>Power</h1>
+                <div class="card">
+                    <div class="card-header">
+                        <t t-esc="this.clickerService.multiplier"/>X
+                        <i class="fa fa-android"></i>
+                    </div>
+                                 <div class="card-body">
+                        <button class="btn btn-primary ms-1" t-att-disabled="this.clickerService.clicks lt 50000"
+                                t-on-click="() =>  this.clickerService.buyMultiplier()">
+                            Buy Power Multiplier (50000 clicks)
+                        </button>
+                    </div>
+                </div>
+            </div>
+          </t>
+              <t t-set-slot="Tree" title="'Trees and Fruits'" isVisible="true">
+                <h1>Trees</h1>
+                    <div class="d-flex flex-row">
+                     <t t-foreach="this.clickerService.trees" t-as="tree" t-key="tree">
+                        <t t-set="tree_value" t-value="this.clickerService.trees[tree]"/>
+                         <div class="card">
+                                <div class="card-header">
+                                    <t t-esc="tree_value.purchased"/>x
+                                    <t t-esc="tree"/>
+                                    Tree(1 clicks/5seconds)
+                                    <i class="fa fa-android"></i>
+                                </div>
+                             <div class="card-body">
+                                    <button class="btn btn-primary ms-1"
+                                            t-att-disabled="this.clickerService.clicks lt tree_value.price"
+                                            t-on-click="() =>  this.clickerService.buyTree(tree)">
+                                    Buy <t t-esc="tree"/>
+                                        (
+                                        <t t-esc="tree_value.price"/>
+                                        )
+                                    </button>
+                                </div>
+                            </div>
+                     </t>
+
+                    </div>
+                    <h1>Fruits</h1>
+                    <div class="d-flex flex-row">
+                     <t t-foreach="this.clickerService.trees" t-as="tree" t-key="tree">
+                        <t t-set="tree_value" t-value="this.clickerService.trees[tree]"/>
+                         <div class="card">
+                                <div class="card-header">
+                                    <t t-esc="tree_value.fruits"/>x
+                                    <t t-esc="tree"/>
+                                </div>
+                         </div>
+                     </t>
+
+                    </div>
+              </t>
+        </Notebook>
+
+
+    </t>
+</templates>

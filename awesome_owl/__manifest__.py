@@ -25,6 +25,7 @@
     'installable': True,
     'data': [
         'views/templates.xml',
+        'views/awesome_owl_page.xml',
     ],
     'assets': {
         'awesome_owl.assets_playground': [
